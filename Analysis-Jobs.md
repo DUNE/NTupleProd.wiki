@@ -1,1 +1,3 @@
-First message
+This page describes the process to create multiple subfiles that will later be merged together. This assumes the user has set up NTupleProd following [these instructions](https://github.com/DUNE/NTupleProd/wiki#setting-up), which will allow us to use scripts to assist in the submission and keep-up of analysis jobs.
+
+Analysis ntuple production should be done as a campaign, wherein all files from a dataset (or collection of datasets) are processed. 

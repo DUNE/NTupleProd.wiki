@@ -9,5 +9,5 @@ The intended workflow is split up into two parts:
 
 Visit the following pages to learn more
 1. [Analysis Jobs](https://github.com/DUNE/NTupleProd/wiki/Analysis-Jobs)
-2. Merging
+2. [Merging](https://github.com/DUNE/NTupleProd/wiki/Merging)
 

@@ -8,6 +8,6 @@ The intended workflow is split up into two parts:
 2. Merging these files together 
 
 Visit the following pages to learn more
-1. Analysis Jobs
+1. [Analysis Jobs](https://github.com/DUNE/NTupleProd/wiki/Analysis-Jobs)
 2. Merging
 

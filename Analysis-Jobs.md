@@ -76,9 +76,10 @@ submit_lar_wrapper.py --fcl /pnfs/dune/resilient/users/calcuttj/job/grid_pdunean
 ```
 We will monitor the status of these jobs.
 
-## Job monitoring
+## Job Monitoring
 Several tools exist for monitoring the jobs.
 1. Using `jobsub_q --user <username>`, the jobs can be shown interactively. 
 2. [Grafana](https://fifemon.fnal.gov/monitor/) can be used to monitor the status of your jobs. Select 'User Batch Details' under dashboards, then select your username in the 'user' dropdown menu
 3. [Kibana](https://fifemon.fnal.gov/kibana/app/kibana#/) can also be used to monitor the status of your jobs, as well as display stdout and stderr logs for debugging. Select 'Dashboard' on the left, then 'Fifebatch History'. In the search bar on this page, you can type `Owner:<username>` to show previously ended jobs (and whether they completed, failed, or were cancelled). 
 
+## Auditing and Resubmission

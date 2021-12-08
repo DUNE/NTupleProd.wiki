@@ -8,5 +8,28 @@ Before submitting files, the first action should be make sure all files within t
 # Prestaging files
 If some files within the dataset are not prestaged, one can use the following steps to prestage these.
 
-**To do: write out the full steps **
-`samweb run-project --defname=PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00 --schema https 'echo %fileurl && curl -L --cert $X509_USER_PROXY --key $X509_USER_PROXY --cacert $X509_USER_PROXY --capath /etc/grid-security/certificates -H "Range: bytes=0-3" %fileurl && echo'`
+1. First, do `unsetup curl`. The command we will use to prestage has an issue with the version of `curl` that is usually set up.
+2. Make sure you have a valid proxy. Run `setup_fnal_security`. Something like the following will display. 
+
+```
+$ setup_fnal_security 
+Checking if /tmp/x509up_u52312 can be reused ... no
+Authorizing ...... authorized
+Fetching certificate ..... fetched
+Storing certificate in /tmp/x509up_u52312
+Your certificate is valid until: Wed Dec 15 09:55:43 2021
+No valid VOMS proxy found, getting one
+Your identity: /DC=org/DC=cilogon/C=US/O=Fermi National Accelerator Laboratory/OU=People/CN=Jacob Calcutt/CN=UID:calcuttj
+Contacting  voms1.fnal.gov:15042 [/DC=org/DC=incommon/C=US/ST=Illinois/L=Batavia/O=Fermi Research Alliance/OU=Fermilab/CN=voms1.fnal.gov] "dune" Done
+Creating proxy ................................................ Done
+
+Your proxy is valid until Mon Dec 13 09:55:44 2021
+```
+
+3. Make sure your `X509_USER_PROXY` is set to the file `/tmp/x509up_uXXXXX` as displayed on your screen (this is unique to each user). `export X509_USER_PROXY=/tmp/x509up_uXXXXX`
+4. Run the following command to start prestaging the dataset. Note that this will take some time to complete as it has to go over all the files in the set.
+```
+samweb run-project --defname=<dataset> --schema https 'echo %fileurl && curl -L --cert $X509_USER_PROXY --key $X509_USER_PROXY --cacert $X509_USER_PROXY --capath /etc/grid-security/certificates -H "Range: bytes=0-3" %fileurl && echo' --parallel=5
+```
+
+A helpful page for monitoring the prestage is found [here](https://samweb.fnal.gov:8483/station_monitor/dune/stations/dune/projects). Navigate to the project that was created by the command above and you can monitor the progress of the prestage.

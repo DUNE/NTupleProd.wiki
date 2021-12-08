@@ -83,3 +83,59 @@ Several tools exist for monitoring the jobs.
 3. [Kibana](https://fifemon.fnal.gov/kibana/app/kibana#/) can also be used to monitor the status of your jobs, as well as display stdout and stderr logs for debugging. Select 'Dashboard' on the left, then 'Fifebatch History'. In the search bar on this page, you can type `Owner:<username>` to show previously ended jobs (and whether they completed, failed, or were cancelled). 
 
 ## Auditing and Resubmission
+Eventually, your jobs will finish (whether they fail or are successful) or will be held (if they are held again after being autoreleased from a first hold). At this point, it is time to resubmit the failures (including those that are held).
+
+The first step is to cancel the held releases using the following command `jobsub_rm --user <username>`
+
+Now, it's time to figure out which files in the dataset were not successfully processed and create a 'makeup' set. There is a script in `NTupleProd` called `audit.py` that is available for this. The flags for this script can be viewed using `-h` as such
+```
+$ audit.py -h
+usage: audit.py [-h] -d DATASET [-v VERSION] [-u USER] [--new-dataset NEW_DATASET] [--make MAKE]
+
+Auditing script
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -d DATASET, --dataset DATASET
+                        Dataset to check
+  -v VERSION, --version VERSION
+                        protoduneana version
+  -u USER, --user USER  User
+  --new-dataset NEW_DATASET
+                        Which dataset was this added to?
+  --make MAKE           Create a definition with the supplied name
+```
+
+The `-d` flag is the reconstructed-level dataset to check. `-v` can be used to add an additional check on the version of protoduneana used to process the files. `-u` specifies that the file was processed by a specific user. `--new-dataset` can be used to check if the output files were added to a dataset (i.e. a makeup dataset). Finally, `--make` is used to create a new dataset out of the unprocessed files. Note that you must provide a new dataset name with the word 'makeup' in it. Also, the name should start with your username (samweb will complain if not).
+
+Running `audit.py` shows how many unprocessed files in the dataset remain.
+```
+$ audit.py -d PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00 -u calcuttj
+defname:PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00 and not isparentof:(data_tier root-tuple-virtual and user calcuttj)
+Got 110 files
+```
+
+Using the `--make` option will create a new dataset with the supplied name:
+```
+$ audit.py -d PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00 -u calcuttj --make calcuttj_PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00_makeup_12_8_21
+defname:PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00 and not isparentof:(data_tier root-tuple-virtual and user calcuttj)
+Got 110 files
+Supplied definition calcuttj_PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00_makeup_12_8_21 to --make
+calcuttj_PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00_makeup_12_8_21 does not exist. Will create this definition
+Creating definition 'calcuttj_PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00_makeup_12_8_21' From query 'defname:PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00 and not isparentof:(data_tier root-tuple-virtual and user calcuttj)'
+Created defintion
+```
+
+Running with the `--make` option with an already existing dataset, it will ask if you want to replace the files in the dataset as such
+```
+$ audit.py -d PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00 -u calcuttj --make calcuttj_PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00_makeup_12_8_21
+defname:PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00 and not isparentof:(data_tier root-tuple-virtual and user calcuttj)
+Got 110 files
+Supplied definition calcuttj_PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00_makeup_12_8_21 to --make
+calcuttj_PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00_makeup_12_8_21 exists. Do you want to delete this defnition and recreate it with 110 files (y/n)?
+```
+Reply `y` or `n` to replace the set.
+
+Using the newly created makeup set, we can send off jobs to process the remaining files using the same command as before, but with the makeup set given for the input dataset.
+
+Repeat the auditing and resubmission process until the full dataset is complete

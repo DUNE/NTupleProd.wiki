@@ -69,3 +69,16 @@ optional arguments:
 * `--extra_dir` is any additional directory structure below `--output_dir` wanted by the user. Output files will be placed in `output_dir/extra_dir/JobCluster_JobProcess`
 * `--dataset` is the dataset intended to be processed
 * `--dry_run` is a flag to tell `fife_launch` to **not** perform the submission and to instead display what the calls it would perform.
+
+For this example I've submitted using a custom fcl file on the `PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00` dataset.
+```
+submit_lar_wrapper.py --fcl /pnfs/dune/resilient/users/calcuttj/job/grid_pduneana_Prod4_job_g4rw_systs_new.fcl --output_dir /pnfs/dune/scratch/users/calcuttj/pduneana_production/mc/Set00 --extra_dir Example_12_8_21/ --dataset PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00
+```
+We will monitor the status of these jobs.
+
+## Job monitoring
+Several tools exist for monitoring the jobs.
+1. Using `jobsub_q --user <username>`, the jobs can be shown interactively. 
+2. [Grafana](https://fifemon.fnal.gov/monitor/) can be used to monitor the status of your jobs. Select 'User Batch Details' under dashboards, then select your username in the 'user' dropdown menu
+3. [Kibana](https://fifemon.fnal.gov/kibana/app/kibana#/) can also be used to monitor the status of your jobs, as well as display stdout and stderr logs for debugging. Select 'Dashboard' on the left, then 'Fifebatch History'. In the search bar on this page, you can type `Owner:<username>` to show previously ended jobs (and whether they completed, failed, or were cancelled). 
+

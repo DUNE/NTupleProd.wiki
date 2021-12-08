@@ -33,3 +33,39 @@ samweb run-project --defname=<dataset> --schema https 'echo %fileurl && curl -L 
 ```
 
 A helpful page for monitoring the prestage is found [here](https://samweb.fnal.gov:8483/station_monitor/dune/stations/dune/projects). Navigate to the project that was created by the command above and you can monitor the progress of the prestage.
+
+Once all files in the dataset are prestaged, it is time to move on to submitting the jobs for the dataset.
+
+
+# Submitting jobs
+This step includes submitting analysis jobs, checking the progress of these, and resubmitting any that failed due to issues with the site or resources. The jobs run a script called [lar_wrapper.py](https://github.com/DUNE/NTupleProd/blob/master/python/lar_wrapper.py) that wraps around `lar` to help facilitate with getting correct metadata and declaring the file to sam (to be hadded later on).
+
+## Initial Submission
+A script to submit lar_wrapper called `submit_lar_lar_wrapper.py` is available, and can be called directly once `NTupleProd` is setup. The available flags can be shown using the `-h` flag as such:
+```
+$ submit_lar_wrapper.py -h
+usage: submit_lar_wrapper.py [-h] [--config CONFIG] --fcl FCL [--output_dir OUTPUT_DIR] [--extra_dir EXTRA_DIR] [--dataset DATASET]
+                             [--dry_run] [--ls_cfg]
+
+Submission script for lar_wrapper
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --config CONFIG       Which config
+  --fcl FCL             FCL file name
+  --output_dir OUTPUT_DIR
+                        Output top dir
+  --extra_dir EXTRA_DIR
+                        Output lower level dir
+  --dataset DATASET     Which dataset
+  --dry_run             Tell fife_launch to do a dry_run
+  --ls_cfg              ls cfg directory
+```
+
+* The `--ls_cfg` flag will tell this script to list the contents of the directory holding the default submission config files, so that users can view these and understand their contents. No other actions will be performed. 
+* `--config` can be used to point to a custom submission .cfg file. If left empty, the script will use the installed `lar_wrapper.cfg` file.
+* `--fcl` is a required flag. Without this, the script will not submit jobs. This will be the fcl file used within the jobs. If the fcl file provided is given within a path, it will be submitted along with the job. If not, it is assumed to be installed within `protoduneana`. Note that if a custom fcl is passed to this, it should be within `/pnfs/dune/resilient`.
+* `--output_dir` is the top-level of the intended output directory.
+* `--extra_dir` is any additional directory structure below `--output_dir` wanted by the user. Output files will be placed in `output_dir/extra_dir/JobCluster_JobProcess`
+* `--dataset` is the dataset intended to be processed
+* `--dry_run` is a flag to tell `fife_launch` to **not** perform the submission and to instead display what the calls it would perform.

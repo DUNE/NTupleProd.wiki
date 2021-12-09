@@ -33,4 +33,4 @@ The `--config` flag is used to specify a custom submission cfg file to call hadd
 
 To complete the example started on the Analysis Jobs page, I have called the following command
 ```
-$ submit_hadd_wrapper.py --output_dir /pnfs/dune/scratch/users/calcuttj/pduneana_production/mc/Set00/Example_12_8_21_hadd/ --list /pnfs/dune/resilient/users/calcuttj/example.list --split 1 --output_name PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00_example_12_8_21 ```
+$ submit_hadd_wrapper.py --output_dir /pnfs/dune/scratch/users/calcuttj/pduneana_production/mc/Set00/Example_12_8_21_hadd/ --list /pnfs/dune/resilient/users/calcuttj/example.list --split 1 --output_name PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00_example_12_8_21.root ```

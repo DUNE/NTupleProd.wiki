@@ -29,7 +29,14 @@ optional arguments:
   --output_name OUTPUT_NAME
   --lifetime LIFETIME
 ```
-The `--config` flag is used to specify a custom submission cfg file to call hadd wrapper. Without specifying this, it will submit the installed hadd_wrapper.cfg file. `--output_dir` and `--extra_dir` are used to specify the output directory similarly to `lar_wrapper`. `--dry_run` tells `fife_launch` to not submit the job. `--ls_cfg` is used to display the contents of the installed cfg directory.  `--listname` is used to specify the name of the list of files to be supplied to the job. This should be somewhere in `/pnfs/dune/resilient` so the job can access. `--split` is used to tell the `hadd_wrapper.py` script to split up the hadd into multiple steps. This is due to the fact that there is a limit on the number of characters that can be supplied as arguments to `hadd`. `--output_name` is the requested name of the output file. Finally, `--lifetime` is the amount of time to request in the job submission (default is 12hr). Long input lists can take quite a long time to process.
+* The `--config` flag is used to specify a custom submission cfg file to call hadd wrapper. Without specifying this, it will submit the installed hadd_wrapper.cfg file. 
+* `--output_dir` and `--extra_dir` are used to specify the output directory similarly to `lar_wrapper`.
+* `--dry_run` tells `fife_launch` to not submit the job.
+* `--ls_cfg` is used to display the contents of the installed cfg directory.  
+* `--listname` is used to specify the name of the list of files to be supplied to the job. This should be somewhere in `/pnfs/dune/resilient` so the job can access.
+* `--split` is used to tell the `hadd_wrapper.py` script to split up the hadd into multiple steps. This is due to the fact that there is a limit on the number of characters that can be supplied as arguments to `hadd`. 
+* `--output_name` is the requested name of the output file. 
+* Finally, `--lifetime` is the amount of time to request in the job submission (default is 12hr). Long input lists can take quite a long time to process.
 
 To complete the example started on the Analysis Jobs page, I have called the following command
 ```

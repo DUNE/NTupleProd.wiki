@@ -33,7 +33,7 @@ optional arguments:
 * `--output_dir` and `--extra_dir` are used to specify the output directory similarly to `lar_wrapper`.
 * `--dry_run` tells `fife_launch` to not submit the job.
 * `--ls_cfg` is used to display the contents of the installed cfg directory.  
-* `--listname` is used to specify the name of the list of files to be supplied to the job. This should be somewhere in `/pnfs/dune/resilient` so the job can access.
+* `--listname` is used to specify the name of the list of files to be supplied to the job. Note for versions below v09_39_01_02, the list should be within `/pnfs/dune/resilient`. For version >= v09_39_01_02, the submission script uses the [Rapid Code Distribution Service](https://cdcvs.fnal.gov/redmine/projects/jobsub/wiki/Rapid_Code_Distribution_Service_via_CVMFS_using_Jobsub) and the list can be within `/dune/app`, `/dune/data`, or `/dune/data2`.
 * `--split` is used to tell the `hadd_wrapper.py` script to split up the hadd into multiple steps. This is due to the fact that there is a limit on the number of characters that can be supplied as arguments to `hadd`. 
 * `--output_name` is the requested name of the output file. 
 * Finally, `--lifetime` is the amount of time to request in the job submission (default is 12hr). Long input lists can take quite a long time to process.

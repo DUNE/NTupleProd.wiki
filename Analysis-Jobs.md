@@ -64,7 +64,7 @@ optional arguments:
 
 * The `--ls_cfg` flag will tell this script to list the contents of the directory holding the default submission config files, so that users can view these and understand their contents. No other actions will be performed. 
 * `--config` can be used to point to a custom submission .cfg file. If left empty, the script will use the installed `lar_wrapper.cfg` file.
-* `--fcl` is a required flag. Without this, the script will not submit jobs. This will be the fcl file used within the jobs. If the fcl file provided is given within a path, it will be submitted along with the job. If not, it is assumed to be installed within `protoduneana`. Note that if a custom fcl is passed to this, it should be within `/pnfs/dune/resilient`.
+* `--fcl` is a required flag. Without this, the script will not submit jobs. This will be the fcl file used within the jobs. If the fcl file provided is given within a path, it will be submitted along with the job. If not, it is assumed to be installed within `protoduneana`. Note for versions below v09_39_01_02, if a custom fcl is passed to this, it should be within `/pnfs/dune/resilient`. For version >= v09_39_01_02, the submission script uses the Rapid Code Distribution Service and the fcl can be within `/dune/app`, `/dune/data`, or `/dune/data2`.
 * `--output_dir` is the top-level of the intended output directory.
 * `--extra_dir` is any additional directory structure below `--output_dir` wanted by the user. Output files will be placed in `output_dir/extra_dir/JobCluster_JobProcess`
 * `--dataset` is the dataset intended to be processed

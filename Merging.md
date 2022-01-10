@@ -41,3 +41,22 @@ optional arguments:
 To complete the example started on the Analysis Jobs page, I have called the following command
 ```
 $ submit_hadd_wrapper.py --output_dir /pnfs/dune/scratch/users/calcuttj/pduneana_production/mc/Set00/Example_12_8_21_hadd/ --list /pnfs/dune/resilient/users/calcuttj/example.list --split 1 --output_name PDSPProd4a_MC_1GeV_reco1_sce_datadriven_v1_00_example_12_8_21.root ```
+
+## Retiring Intermediate Files
+The analysis files merged in this step are at this point still listed within SAM. In order to prevent issues with auditing files in the future, they will need to be retired. Users should do this after a successful merge so that they do not erase metadata info used within the merging step. The `retire_temp_files.py` script can be used for this purpose.
+
+```$ retire_temp_files.py -h
+usage: retire_temp_files.py [-h] [-u U] [-t T] [--dry_run] [-d D] [-l]
+
+Script to retire temporary files
+
+optional arguments:
+  -h, --help  show this help message and exit
+  -u U        Username
+  -t T        data tier
+  --dry_run
+  -d D        Add check for if the file is a child of a file matching this dataset)
+  -l
+```
+
+Filters for these files can be added using the flags listed above. `-u` filters for files created by the given username (this should be your own). `-t` is to set the data tier (they should all be root-tuple-virtual and this is the default option given -- this should probably be removed). `-d` tells SAM to check for files that are a child of the given dataset (in this case, the MC SCE datadriven reconstructed level files). `--dry_run` tells the script to not complete the retirement step. `-l` tells the script to list the files before retiring (this can be combined with `--dry_run` to just list the files matching the query).

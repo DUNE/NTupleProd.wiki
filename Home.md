@@ -14,6 +14,6 @@ Visit the following pages to learn more
 
 # Setting Up
 This package is available via ups and can be set up as follows
-`setup NTupleProd \vXX_YY_ZZ`
+`setup NTupleProd vXX_YY_ZZ`
 where `vXX_YY_ZZ` is the version of your choice. You can list available versions using the following command
 `ups list -aK+ NTupleProd`. Setting up this package allows you to use scripts (i.e. for job submission) out-of-the-box. 

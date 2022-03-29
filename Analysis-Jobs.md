@@ -32,6 +32,14 @@ Your proxy is valid until Mon Dec 13 09:55:44 2021
 samweb run-project --defname=<dataset> --schema https 'echo %fileurl && curl -L --cert $X509_USER_PROXY --key $X509_USER_PROXY --cacert $X509_USER_PROXY --capath /etc/grid-security/certificates -H "Range: bytes=0-3" %fileurl && echo' --parallel=5
 ```
 
+You can add the following to your `~/.bashrc` file in order to turn this into a simple command. 
+```
+PrestageSet() {
+  samweb run-project --defname=${1} --schema https 'echo %fileurl && curl -L --cert $X509_USER_PROXY --key $X509_USER_PROXY --cacert $X509_USER_PROXY --capath /etc/grid-security/certificates -H "Range: bytes=0-3" %fileurl && echo' --parallel=5
+}
+```
+With this, you can use `PrestageSet <dataset>` to run the project and prestage a dataset.
+
 A helpful page for monitoring the prestage is found [here](https://samweb.fnal.gov:8483/station_monitor/dune/stations/dune/projects). Navigate to the project that was created by the command above and you can monitor the progress of the prestage.
 
 Once all files in the dataset are prestaged, it is time to move on to submitting the jobs for the dataset.
